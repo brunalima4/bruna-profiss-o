@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bruna de Oliveira Lima | Engenharia Ambiental & Energias Renováveis</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variáveis de Design de Alto Padrão (Clean Tech / UNESP Vibes) */
+        :root {
+            --bg-dark: #040d10;
+            --surface-dark: #0a191e;
+            --unesp-green: #1b4332; /* Verde institucional de autoridade */
+            --electric-cyan: #00f5d4; /* Neon Solar/Eólico */
+            --tech-blue: #00b4d8;
+            --gold-accent: #f4d35e; /* Dourado de formadura/excelência */
+            --text-light: #f8fafc;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --glass-white: rgba(255, 255, 255, 0.85);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f4f7f6;
+            color: var(--text-dark);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Header Futurista Minimalista */
+        header {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--bg-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            background: linear-gradient(90deg, #028090, var(--tech-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links a {
+            color: #475569;
+            text-decoration: none;
+            margin-left: 35px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: #028090;
+        }
+
+        /* SEÇÃO HERO - O APICE VISUAL DO SITE */
+        .hero {
+            background: radial-gradient(circle at 80% 20%, #0d323f 0%, var(--bg-dark) 100%);
+            color: var(--text-light);
+            padding: 140px 24px 220px 24px; /* Espaço inferior para o card flutuante */
+            text-align: left;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: linear-gradient(transparent 60%, #f4f7f6);
+            z-index: 1;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text-box {
+            max-width: 700px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(0, 245, 212, 0.25);
+            color: var(--electric-cyan);
+            padding: 8px 18px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(120deg, var(--electric-cyan), var(--tech-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-p {
+            font-size: 20px;
+            color: #94a3b8;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* Grafismo Tecnológico Isométrico no Hero */
+        .hero-graphic {
+            flex-shrink: 0;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(0, 245, 212, 0.1) 0%, transparent 70%);
+            border: 2px dashed rgba(255,255,255,0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-graphic::after {
+            content: '⚡';
+            font-size: 80px;
+            filter: drop-shadow(0 0 20px var(--electric-cyan));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* CONTAINER SOBRE MIM EM GLASSMORPHISM FLUTUANTE */
+        .main-wrapper {
+            max-width: 1200px;
+            margin: -140px auto 0 auto; /* Move a seção para cima do Hero */
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .profile-glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: var(--radius-lg);
+            padding: 50px;
+            box-shadow: 0 40px 100px -20px rgba(7, 19, 23, 0.12);
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 50px;
+        }
+
+        /* Espaço Arrumado para Foto Corporativa */
+        .photo-container {
+            width: 100%;
+            height: 480px;
+            background-image: url('brunaambiental.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(0,0,0,0.05);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.02);
+        }
+
+        .profile-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .tag-unesp {
+            display: inline-flex;
+            background: var(--unesp-green);
+            color: var(--text-light);
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            align-self: flex-start;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(27, 67, 50, 0.2);
+        }
+
+        .profile-details h2 {
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .profile-specialty {
+            font-size: 16px;
+            font-weight: 700;
+            color: #028090;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .profile-text {
+            font-size: 16px;
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        /* Grid de Contatos Diretos em Linha */
+        .quick-contacts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 30px;
+        }
+
+        .contact-pill {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .contact-pill:hover {
+            border-color: var(--tech-blue);
+            background: #f0fdfa;
+            transform: translateY(-2px);
+        }
+
+        /* SEÇÃO GRADES DE SERVIÇOS DO CURSO/ATUAÇÃO */
+        .solutions-section {
+            padding: 120px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .center-title {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+        }
+
+        .center-title h2 {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+        }
+
+        .services-grid-modern {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .card-tech {
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 35px;
+            background: #ffffff;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .card-tech:hover {
+            transform: translateY(-5px);
+            border-color: var(--electric-cyan);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+        }
+
+        .card-icon {
+            font-size: 28px;
+            width: 55px;
+            height: 55px;
+            background: #f0fdfa;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .card-tech h3 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .card-tech p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* FORMULÁRIO DE CAPTURA TECNOLÓGICO */
+        .form-section {
+            background: var(--bg-dark);
+            padding: 100px 24px;
+            color: var(--text-light);
+            border-radius: 40px;
+            max-width: 1200px;
+            margin: 0 auto 100px auto;
+        }
+
+        .form-wrapper-inner {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-tech-group {
+            margin-bottom: 20px;
+        }
+
+        .form-tech-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #94a3b8;
+        }
+
+        .form-tech-group input, .form-tech-group textarea {
+            width: 100%;
+            background: #0a191e;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 16px;
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .form-tech-group input:focus, .form-tech-group textarea:focus {
+            outline: none;
+            border-color: var(--electric-cyan);
+            box-shadow: 0 0 15px rgba(0, 245, 212, 0.2);
+        }
+
+        .btn-submit-tech {
+            background: linear-gradient(90deg, var(--electric-cyan), var(--tech-blue));
+            border: none;
+            color: var(--bg-dark);
+            width: 100%;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit-tech:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 245, 212, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Responsividade Impecável para Celulares */
+        @media (max-width: 968px) {
+            .hero { padding-bottom: 180px; text-align: center; }
+            .hero-container { flex-direction: column; text-align: center; }
+            .hero h1 { font-size: 38px; }
+            .hero-graphic { display: none; }
+            
+            .main-wrapper { margin-top: -100px; }
+            .profile-glass-card { grid-template-columns: 1fr; gap: 30px; padding: 30px; }
+            .photo-container { height: 320px; }
+            .quick-contacts { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Engenharia<span> Ambiental</span></div>
+            <nav class="nav-links">
+                <a href="#sobre">Perfil Técnico</a>
+                <a href="#solucoes">Soluções</a>
+                <a href="#contato">Conectar</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text-box">
+                <div class="hero-badge">⚡ ENGENHARIA DE ALTA PERFORMANCE</div>
+                <h1>Viabilizando a <span>Transição Energética</span> com <span style="color:var(--tech-blue);">Segurança Ambiental</span></h1>
+                <p class="hero-p">Consultoria especializada no licenciamento, implantação e gestão de projetos sustentáveis de energia solar, eólica e biomassa.</p>
+            </div>
+            <div class="hero-graphic"></div>
+        </div>
+    </section>
+
+    <div class="main-wrapper" id="sobre">
+        <div class="profile-glass-card">
+            <div class="photo-container">
+                </div>
+            
+            <div class="profile-details">
+                <div class="tag-unesp">UNESP PRESIDENTE PRUDENTE</div>
+                <h2>Bruna de Oliveira Lima</h2>
+                <div class="profile-specialty">Engenheira Ambiental | Especialista em Renováveis</div>
+                <p class="profile-text">
+                    Formada em Engenharia Ambiental pela renomada FCT UNESP, oriento minha atuação técnica para integrar a engenharia regulatória ao avanço das matrizes limpas. Desenvolvo estudos de viabilidade, diagnósticos complexos e processos de licenciamento que garantem a segurança jurídica e a alta performance ecossistêmica de usinas energéticas de vanguarda.
+                </p>
+                
+                <div class="quick-contacts">
+                    <a href="mailto:contato@brunadelima.com.br" class="contact-pill">
+                        <span>📧</span> contato@brunadelima.com.br
+                    </a>
+                    <a href="brunaambiental.png" target="_blank" class="contact-pill" style="border-color:#a7f3d0;">
+                        <span style="color:#10b981;">🟢</span> (18) 99999-9999
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="solutions-section" id="solucoes">
+        <div class="center-title">
+            <h2>Soluções Ambientais Inteligentes</h2>
+            <p style="color: var(--text-muted); font-size: 15px;">Engenharia aplicada em todas as etapas de desenvolvimento de ativos sustentáveis.</p>
+        </div>
+        
+        <div class="services-grid-modern">
+            <div class="card-tech">
+                <div class="card-icon">☀️</div>
+                <h3>Licenciamento Fotovoltaico</h3>
+                <p>Estudos ambientais céleres (EAS/RAP), manejo correto de solo e liberação de LP, LI e LO para plantas de micro a macro geração.</p>
+            </div>
+            <div class="card-tech">
+                <div class="card-icon">💨</div>
+                <h3>Complexos Eólicos</h3>
+                <p>Avaliação estratégica de restrições socioambientais, monitoramento integrado de avifauna e mitigação acústica de parques de geração.</p>
+            </div>
+            <div class="card-tech">
+                <div class="card-icon">♻️</div>
+                <h3>Biomassa & ESG</h3>
+                <p>Auditorias preventivas, planos de gestão de coprodutos e adequação técnica de linhas de produção energética aos relatórios globais de sustentabilidade.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section" id="contato">
+        <div class="form-wrapper-inner">
+            <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 10px; text-align: center;">Inicie Seu Projeto Técnico</h2>
+            <p style="color: #94a3b8; text-align: center; font-size: 15px; margin-bottom: 40px;">Consolide a viabilidade ambiental do seu ativo renovável.</p>
+            
+            <form onsubmit="alert('Obrigado! Entrarei em contato nas próximas 24 horas úteis.'); return false;">
+                <div class="form-tech-group">
+                    <label>NOME COMPLETO / CORPORATIVO</label>
+                    <input type="text" required placeholder="Ex: Investimentos Energia S/A">
+                </div>
+                <div class="form-tech-group">
+                    <label>E-MAIL PARA RETORNO</label>
+                    <input type="email" required placeholder="Ex: diretoria@empresa.com">
+                </div>
+                <div class="form-tech-group">
+                    <label>DESAFIO TÉCNICO OU POTÊNCIA DA USINA</label>
+                    <textarea rows="4" required placeholder="Descreva brevemente sua planta energética (ex: Solar 5MW, Licenciamento Eólico)..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit-tech">Solicitar Análise de Viabilidade</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Eng. Bruna de Oliveira Lima. Graduada pela UNESP Presidente Prudente.</p>
+        <p style="opacity: 0.5; margin-top: 5px; font-size: 11px;">Engenharia de Alta Performance para Transição Energética.</p>
+    </footer>
+
+</body>
+</html>
